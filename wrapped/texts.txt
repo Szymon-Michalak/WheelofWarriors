@@ -103,7 +103,7 @@
 
 ## 2. LINE-UP: the jerseys
 
-[subtitle]  lineup.intro          = Szanowni Państwo. Wasz skład.
+[subtitle]  lineup.intro          = Szanowni Państwo. Nasz skład.
 [subtitle]  lineup.number         = Numer na koszulce to liczba losowań.
 
 # One line per person, in order of appearance. You can use, for that person:
