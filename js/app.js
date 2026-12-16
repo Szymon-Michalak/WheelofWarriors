@@ -5,6 +5,7 @@ import { createMessageController } from "./messages.js";
 import { createWinnerModalController } from "./modal.js";
 import { createRankingController } from "./ranking.js";
 import { createDebugController } from "./debug.js";
+import { createFilmDoor } from "./film-door.js";
 
 const messages = createMessageController({
   goalTextEl: els.goalText,
@@ -26,11 +27,14 @@ const winnerModal = createWinnerModalController({
   }
 });
 
+const filmDoor = els.wrappedButton ? createFilmDoor({ button: els.wrappedButton, page: els.app }) : null;
+
 const wheel = createWheelController({
   canvas: els.canvas,
   hintCanvas: els.hintCanvas,
   names: state.names,
   palette,
+  onPaint: (canvas, drawSmall) => filmDoor?.copyWheel(canvas, drawSmall),
   onSpinStart: () => winnerModal.hideWinnerModal(),
   onWinner: (winner) => winnerModal.showWinnerModal(winner)
 });

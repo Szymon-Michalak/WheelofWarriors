@@ -4,6 +4,8 @@ document.body.appendChild(hoverTooltip);
 
 export const els = {
   canvas: document.getElementById("wheelCanvas"),
+  app: document.querySelector(".app"),
+  wrappedButton: document.querySelector(".wrapped-button"),
   hintCanvas: document.getElementById("wheelHintCanvas"),
   rankingList: document.getElementById("rankingList"),
   alarmButton: document.getElementById("alarmButton"),

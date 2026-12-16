@@ -3,26 +3,23 @@ export function pickWinnerIndex(names) {
   return Math.floor(Math.random() * names.length);
 }
 
-export function createWheelController({ canvas, hintCanvas, names, palette, onSpinStart, onWinner }) {
+export function createWheelController({ canvas, hintCanvas, names, palette, onPaint, onSpinStart, onWinner }) {
   const ctx = canvas.getContext("2d");
   const hintCtx = hintCanvas ? hintCanvas.getContext("2d") : null;
   const soundEnabled = true;
 
-  const size = canvas.width;
+  const size = 980; // drawing units; the real resolution follows the size on screen
+  let sharpness = 1;
   const center = size / 2;
   const radius = size * 0.46;
   const innerDisk = size * 0.19;
   const pointerAngle = 0;
-  const wheelCacheCanvas = document.createElement("canvas");
-  wheelCacheCanvas.width = size;
-  wheelCacheCanvas.height = size;
-  const wheelCacheCtx = wheelCacheCanvas.getContext("2d");
 
   const centerLogo = new Image();
   centerLogo.src = "warriors-logo.png";
 
   let centerLogoLoaded = false;
-  let wheelCacheKey = "";
+  let paintedKey = "";
   let rotation = -Math.PI / 2;
   let spinning = false;
   let spinRunId = 0;
@@ -82,8 +79,8 @@ export function createWheelController({ canvas, hintCanvas, names, palette, onSp
     drawCtx.textAlign = "center";
     drawCtx.textBaseline = "middle";
     drawCtx.shadowColor = "rgba(0, 0, 0, 0.42)";
-    drawCtx.shadowBlur = 10;
-    drawCtx.shadowOffsetY = 5;
+    drawCtx.shadowBlur = 10 * sharpness;
+    drawCtx.shadowOffsetY = 5 * sharpness;
     drawCtx.lineWidth = 4;
     drawCtx.strokeStyle = "rgba(9, 18, 34, 0.5)";
 
@@ -119,7 +116,7 @@ export function createWheelController({ canvas, hintCanvas, names, palette, onSp
   }
 
   function drawHintLayer() {
-    if (!hintCtx) return;
+    if (!hintCtx || !hintsVisible) return;
 
     hintCtx.clearRect(0, 0, size, size);
     hintCtx.save();
@@ -139,7 +136,7 @@ export function createWheelController({ canvas, hintCanvas, names, palette, onSp
     hintCtx.restore();
   }
 
-  function renderWheelStatic(drawCtx) {
+  function renderWheelStatic(drawCtx, withNames = true) {
     drawCtx.clearRect(0, 0, size, size);
     drawCtx.save();
     drawCtx.translate(center, center);
@@ -155,6 +152,7 @@ export function createWheelController({ canvas, hintCanvas, names, palette, onSp
       drawCtx.closePath();
       drawCtx.fillStyle = fill;
       drawCtx.fill();
+      if (!withNames) continue;
 
       drawCtx.save();
       drawCtx.rotate(start + segmentAngle / 2);
@@ -201,14 +199,34 @@ export function createWheelController({ canvas, hintCanvas, names, palette, onSp
   }
 
   function paintWheelStatic() {
-    const cacheKey = `${names.join("\u0001")}|${centerLogoLoaded ? 1 : 0}`;
-    if (cacheKey !== wheelCacheKey) {
-      renderWheelStatic(wheelCacheCtx);
-      wheelCacheKey = cacheKey;
-    }
+    const key = `${names.join("\u0001")}|${centerLogoLoaded ? 1 : 0}|${sharpness}`;
+    if (key === paintedKey) return;
+    renderWheelStatic(ctx);
+    paintedKey = key;
+    onPaint?.(canvas, drawSmall);
+  }
 
-    ctx.clearRect(0, 0, size, size);
-    ctx.drawImage(wheelCacheCanvas, 0, 0, size, size);
+  // The same wheel on a small canvas, where names would only be noise.
+  function drawSmall(small) {
+    const smallCtx = small.getContext("2d");
+    smallCtx.setTransform(small.width / size, 0, 0, small.height / size, 0, 0);
+    smallCtx.imageSmoothingQuality = "high";
+    renderWheelStatic(smallCtx, false);
+  }
+
+  function matchScreenSize() {
+    const shown = canvas.offsetWidth * (window.devicePixelRatio || 1);
+    const pixels = Math.round(Math.min(Math.max(shown, 490), 2600));
+    if (!shown || pixels === canvas.width) return;
+    sharpness = pixels / size;
+    for (const [c, context] of [[canvas, ctx], [hintCanvas, hintCtx]]) {
+      if (!context) continue;
+      c.width = pixels;
+      c.height = pixels;
+      context.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+    }
+    drawHintLayer();
+    drawWheel();
   }
 
   function applyRotation() {
@@ -356,6 +374,7 @@ export function createWheelController({ canvas, hintCanvas, names, palette, onSp
   ensureIdleSpin();
   drawHintLayer();
   drawWheel();
+  new ResizeObserver(matchScreenSize).observe(canvas);
 
   return { drawWheel, spin };
 }

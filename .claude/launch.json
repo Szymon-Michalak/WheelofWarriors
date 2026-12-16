@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wheel",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-c",
+        "import http.server as h\nclass H(h.SimpleHTTPRequestHandler):\n    protocol_version = 'HTTP/1.1'\n    def end_headers(self):\n        self.send_header('Cache-Control', 'no-cache')\n        super().end_headers()\nclass S(h.ThreadingHTTPServer):\n    request_queue_size = 128\nS(('127.0.0.1', 8765), H).serve_forever()"
+      ],
+      "port": 8765
+    }
+  ]
+}

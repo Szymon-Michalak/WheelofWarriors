@@ -1,0 +1,331 @@
+# EVERY TEXT IN THE FILM, in the order it appears.
+#
+# How to edit
+#   1. Change only what stands to the right of the "=" sign.
+#   2. Save this file and reload the film. That's all.
+#
+# [screen]    big text on the picture
+# [subtitle]  the line at the bottom
+#
+# Good to know
+#   {curly brackets} are filled in from data/times.txt, together with the right Polish ending.
+#      The note above a line shows what they say today. Move them, repeat them or leave them out.
+#   Leave the right side empty and that text is not shown. The timing stays the same.
+#   Most [screen] titles are shown in capitals automatically.
+#   Long texts shrink to fit, but short ones hit harder. A subtitle stays up for about 3 seconds.
+#   Lines starting with # are notes. The film ignores them.
+#   Names, dates, times and plain counters ("113 dni") come straight from the data.
+
+
+## 0. START SCREEN AND BUTTONS
+
+[screen]    page.title            = Wheel of Warriors: sezon
+[screen]    gate.title            = Sezon dobiega końca
+[screen]    gate.loading          = Otwieramy halę…
+[screen]    gate.button           = Wejdź na halę
+[screen]    gate.note             = Włącz dźwięk. Chyba że nie możesz, bo masz szkolenie.
+[screen]    gate.controls         = Spacja lub klik zatrzymuje. Strzałki zmieniają sceny.
+[screen]    gate.controls.phone   = Dotknięcie zatrzymuje.
+[screen]    hint                  = Spacja lub klik
+[screen]    hint.phone            = Dotknij
+[screen]    button.auto           = Auto
+# The link in the corner that leads back to the daily wheel
+[screen]    button.back           = Wróć do koła
+[screen]    error.title           = Hala zamknięta
+[screen]    error.note            = Nie udało się wczytać filmu. Odśwież stronę i sprawdź połączenie z internetem.
+
+
+## 1. OPENING: the bridge and the wheel
+
+# {names} = 18 imion, the names on the wheel
+[subtitle]  opening.names         = {names}.
+[subtitle]  opening.wheel         = Jedno koło.
+[subtitle]  opening.volunteers    = Zero ochotników.
+[screen]    title.top             = Wheel of
+[screen]    title.bottom          = Warriors
+[screen]    title.season          = Sezon {year}
+
+
+## 2. LINE-UP: the jerseys
+
+[subtitle]  lineup.intro          = Szanowni Państwo. Wasz skład.
+[subtitle]  lineup.number         = Numer na koszulce to liczba losowań.
+
+# One line per person, in order of appearance. You can use, for that person:
+#   {count} = 21 występów     {average} = 12:01     {best} = shortest daily     {worst} = longest daily
+#   {total} = 252 minuty      {debut} = first daily    {gap} = 91 dni (longest break)
+#   {early} = how many of the season's first 10 draws were theirs
+#   {times} = 6:01, 25:51 i 4:53 (every daily, only for people with 2 to 4 of them)
+#   {month} = październiku (only if all their dailies were in one month)
+#   {seconds} = sekundy (how far the average is above 10:00, only if that's 1 to 20 seconds)
+#   {limit} = 20 minut (the round number no daily of theirs has passed)
+#   {under} = 9 razy, {rest} = 8 razy (dailies under 10 minutes, and all the others)
+#   {fridays} = 9 piątków
+# If a {value} no longer exists after new results, that person gets the "lineup.other" line instead.
+# Everything else you write is shown as it is, so keep the claims true.
+# Alicja has no dailies, so only {count} (0 występów) works here.
+[screen]    player.Alicja         = Ktoś zapomniał dodać ją do koła. Szymon przeprasza
+[screen]    player.Grzesiek S     = Dwa występy. Dzień po dniu
+[screen]    player.Łukasz         = {times}. Wypadek przy pracy
+[screen]    player.Magda          = {count}. Wszystkie w {month}
+[screen]    player.Grzesiek P     = Średnia {average}. Zabrakło {seconds}
+[screen]    player.Hubert         = {gap} poza radarem
+[screen]    player.Wiktoria       = {count}. Żaden powyżej {limit}
+[screen]    player.Patryk         = Rekord życiowy: {best}. Bez pośpiechu
+[screen]    player.Jacek          = Debiut: {debut}
+[screen]    player.Krzysiek S     = Średnia {average}. Szanuje nasz czas
+[screen]    player.Klaudia        = Latem poniżej 10 minut. Potem przyszła jesień
+[screen]    player.Konrad         = Od {best} do {worst}. Zależy od dnia
+[screen]    player.Ewelina        = Z 20:20 na 4:05. W jedną noc
+[screen]    player.Jędrzej        = Rekord ligi: {best}
+[screen]    player.Emil           = {under} poniżej 10 minut. {rest} nie
+[screen]    player.Szymon         = {early} z pierwszych 10 losowań w tym roku
+[screen]    player.Krzysiek R     = Średnia {average}. Solidna firma
+[screen]    player.Michał         = {fridays} w sezonie. Nikt nie ma więcej
+# The owner of the longest daily comes last and gets this line instead (today: Wojtek).
+[screen]    lineup.last           = Ma na koncie wyjątkowe osiągnięcie..
+# Anybody who has no line of their own above.
+[screen]    lineup.other          = {count} w sezonie
+
+
+## 3. THE LONGEST DAILY: the scoreboard
+
+# {quarter} = Druga, {date} = 19 maja, wtorek
+[screen]    clock.title           = {quarter} kwarta
+[screen]    clock.date            = {date}
+# On the scoreboard itself. {n} = 1 to 4
+[screen]    clock.board.quarter   = Kwarta {n}
+[screen]    clock.board.overtime  = Dogrywka
+# {name} = Wojtek
+[subtitle]  clock.start           = Daily prowadzi {name}. Zaczyna się niewinnie.
+# {median} = 9:31
+[subtitle]  clock.median          = {median}. Mediana ligi. Zwykłe daily właśnie się kończy.
+[subtitle]  clock.station         = Stacja kosmiczna jest już nad innym kontynentem.
+[subtitle]  clock.onemore         = Połowa zainteresowanych przestała słuchać.
+[subtitle]  clock.seconds         = Ostatnie sekundy!
+[screen]    clock.over            = Koniec meczu!
+[subtitle]  clock.nba             = Mecz NBA trwa 48 minut.
+[subtitle]  clock.goeson          = To daily trwa dalej.
+[subtitle]  clock.lights          = Obsługa gasi światła.
+[screen]    clock.verdict         = Najdłuższe daily sezonu
+[screen]    clock.bar.nba         = Mecz NBA
+# {name} = Wojtek
+[screen]    clock.bar.daily       = {name}
+[screen]    clock.tomorrow        = Miejmy nadzieję, że udało się coś ustalić.
+
+
+## 4. KITTY HAWK: the shortest daily
+
+[screen]    wright.title          = Kitty Hawk
+[screen]    wright.date           = 17 grudnia 1903
+[subtitle]  wright.takeoff        = Bracia Wright wznoszą się w powietrze.
+[screen]    wright.flight         = Najdłuższy lot tego dnia
+# {name} = Jędrzej, {date} = 23 czerwca, {year} = 2026
+[screen]    wright.daily          = {name}, {date} {year}
+[subtitle]  wright.whole          = Całe daily. Od „cześć” do „miłego weekendu”.
+# {difference} = sekundę
+[subtitle]  wright.shorter        = Krócej o {difference}. Nikt nie zdążył włączyć kamery.
+
+
+## 5. THE ROCKET: the third quarter
+
+[screen]    rocket.title          = Trzecia kwarta
+[screen]    rocket.sub            = Zespół wreszcie spojrzał na zegarek
+[screen]    rocket.winter         = Średnie daily zimą
+[screen]    rocket.spring         = Wiosną
+[screen]    rocket.summer         = Latem
+[subtitle]  rocket.shuttle        = Prom kosmiczny wyłączał silniki po ośmiu i pół minuty. Już w kosmosie.
+[subtitle]  rocket.nasa           = Jesteśmy prawie tak sprawni jak NASA.
+
+
+## 6. COLUMBUS: the longest wait for a draw
+
+[screen]    voyage.title          = Kolumb
+[screen]    voyage.sub            = wypływa do Ameryki
+# followed by the counter: 70 dniach
+[screen]    voyage.land           = Ląd na horyzoncie po
+# {name} = Grzesiek P. Followed by the counter: 113 dni
+[screen]    voyage.waiting        = {name} czeka na wylosowanie
+[subtitle]  voyage.closer         = Ameryka była bliżej.
+# {date} = 17 listopada, {name} = Grzesiek P
+[screen]    voyage.back           = {date}. {name} wraca
+# Shown only if the comeback was that person's longest daily (today it was).
+[screen]    voyage.back.sub       = Było o czym opowiadać
+
+
+## 7. GRAVITY: the fourth quarter
+
+[subtitle]  gravity.autumn        = Tymczasem, jesienią…
+[screen]    gravity.title         = Czwarta kwarta
+[subtitle]  gravity.falls         = Czas daily przeciwproporcjonalny do temperatury
+
+
+## 8. THE INVESTIGATION: the evidence board
+
+[screen]    case.title            = Sprawa koła
+[screen]    case.sub              = Rekonstrukcja zdarzeń
+# The small cards. {name} = Michał, {dates} = 4 grudnia i 7 grudnia
+[screen]    case.card             = 2 × {name}
+[screen]    case.card.dates       = {dates}
+# {times} = 26 razy
+[subtitle]  case.twice            = To samo imię dwa razy z rzędu. {times} w sezonie.
+# {expected} = 13
+[subtitle]  case.chance           = Rachunek prawdopodobieństwa przewiduje {expected}.
+# {wins} = 5
+[screen]    case.owner.name       = Szymon
+[screen]    case.owner.score      = {wins} z 10
+[screen]    case.owner.note       = Odmawia komentarza.
+[subtitle]  case.owner            = Koło należy do Szymona. Szymon ma {wins} z pierwszych 10 losowań.
+[screen]    case.button.title     = Uwaga
+[screen]    case.button.note      = Nie wywołuj wilka z lasu…
+[subtitle]  case.button           = Przycisk awaryjny domyślnie wybiera Jędrzeja. Nikt nie potrafi tego wyjaśnić.
+[subtitle]  case.questioned       = Śledczy przesłuchali koło. Koło kręciło się w zeznaniach.
+[screen]    case.closed           = Umorzono
+
+
+## 9. THE GALA: the awards
+
+[screen]    gala.title            = Gala
+[screen]    gala.sub              = Nagrody sezonu {year}
+# {minutes} = 252 minuty, {film} = Przeminęło z wiatrem. Winner today: Michał
+[screen]    gala.longest          = Rola długometrażowa
+[screen]    gala.longest.line     = {minutes}. Dłużej niż „{film}”.
+# The shortest daily of the season. {time} = 0:58. Winner today: Jędrzej
+[screen]    gala.shortest         = Krótki metraż
+[screen]    gala.shortest.line    = {time}. Napisy końcowe trwałyby dłużej.
+# {time} = 37:37. Winner today: Jacek
+[screen]    gala.debut            = Debiut roku
+[screen]    gala.debut.line       = Pierwsze daily: {time}. Na rozgrzewkę.
+# {average} = 7:26. Winner today: Krzysiek S
+[screen]    gala.concise          = Zwięzłość roku
+[screen]    gala.concise.line     = Średnia {average}. "U mnie regresja, dziękuję."
+# {draws} = 21 losowań. Winner today: Michał
+[screen]    gala.favourite        = Ulubione imię koła
+[screen]    gala.favourite.line   = {draws}. Koło nie jest ustawione. Serio.
+
+
+## 10. THE LEADERBOARD
+
+[screen]    table.title           = Tablica wyników
+[screen]    table.sub             = Czas nie negocjuje
+[screen]    table.shortest        = Najkrótsze daily
+# {how many} = Pięć, {sum} = 9:59, {average} = 12:10
+[subtitle]  table.shortest.sum    = {how many} najkrótszych razem: {sum}. Średnie daily: {average}.
+[screen]    table.longest         = Najdłuższe daily
+# {three days} = Trzy wtorki
+[subtitle]  table.longest.days    = Trzy najdłuższe. {three days}.
+# {name} = Klaudia, {days} = 91 dni, {gap} = 49 sekund
+[subtitle]  table.longest.record  = {name}: rekord przez {days}. Zabrakło {gap}.
+# {name} = Michał, {short} = 2:00, {long} = 46:56
+[subtitle]  table.longest.swing   = {name}: {short}. A następnym razem {long}.
+[screen]    table.average         = Średni czas prowadzenia
+[subtitle]  table.average.rule    = Klasyfikacja od pięciu daily.
+[subtitle]  table.average.claim   = Wszyscy twierdzą, że są w pierwszej piątce.
+
+
+## 11. THE FINAL: one name against everybody else
+# Found in the data: seven draws in a row where the same name came up every other time.
+# The arena scoreboard counts the points, 01:00 to 04:03.
+
+# {from} = 20 listopada, {to} = 30 listopada
+[screen]    final.dates           = {from} – {to}
+[screen]    final.title           = Wielki finał
+# {name} = Krzysiek R
+[screen]    final.sub             = {name} kontra reszta zespołu
+# On the scoreboard
+[screen]    final.board.name      = {name}
+[screen]    final.board.rest      = Reszta
+[subtitle]  final.rule            = Siedem losowań z rzędu. Koło wybiera, kto dostaje punkt.
+# {n} = 1 to 5, {name} = Krzysiek R, Jacek, Krzysiek R, Konrad, Krzysiek R. These stay up for about 2 seconds.
+# The day and the time hang under each jersey by themselves. {time} = 20:43 works here too.
+[subtitle]  final.game            = Mecz {n}. {name}.
+# {n} = 6, {name} = Patryk
+[subtitle]  final.tie             = Mecz {n}. {name}. Jest remis.
+[subtitle]  final.decider         = Mecz siódmy. O wszystko.
+# {name} = Krzysiek R
+[subtitle]  final.champion        = Cztery do trzech. {name} bierze tytuł.
+# {seasons} = 30, the odds of such a run on a fair wheel
+[subtitle]  final.odds            = Taka seria trafia się mniej więcej raz na {seasons} sezonów.
+[subtitle]  final.prize           = Nagroda: cztery daily do poprowadzenia.
+
+
+## 12. THE OMEN: the day before the two longest dailies
+# Found in the data: both came a day after the same person ran exactly the same time.
+# If either time is corrected in data/times.txt, this scene leaves the film by itself.
+
+[screen]    omen.title            = Omen
+# {day} = Poniedziałek, 16 lutego, {name} = Hubert, {time} = 7:22
+[subtitle]  omen.first            = {day}. {name}: {time}.
+# {name} = Klaudia, {time} = 48:42, then Wojtek, 49:31
+[subtitle]  omen.next             = Następnego dnia. {name}: {time}.
+# {day} = Poniedziałek, 18 maja, {name} = Hubert, {time} = 7:22
+[subtitle]  omen.second           = {day}. {name}: {time}.
+[subtitle]  omen.both             = Dwa najdłuższe daily roku..
+# {name} = Hubert, {time} = 7:22
+[screen]    omen.advice           = Jeśli {name} skończy daily w {time}, weźcie jutro wolne.
+
+
+## 13. THE CINEMA: the yellow crawl and the bars
+
+[screen]    cinema.longago        = Dawno temu, w odległym sprincie…
+[screen]    cinema.crawl.over     = Sezon {year}
+[screen]    cinema.crawl.title    = Daily kontratakuje
+# {total} = 46 godzin 42 minuty
+[screen]    cinema.crawl.1        = Nastał niespokojny rok. Zespół spędził na daily {total}.
+# {films} = the three names just below, joined together
+[screen]    cinema.crawl.2        = W tym czasie można obejrzeć {films}.
+[screen]    cinema.crawl.starwars = wszystkie dziewięć części sagi „Gwiezdne wojny”
+[screen]    cinema.crawl.rings    = całego „Władcę Pierścieni”
+[screen]    cinema.crawl.hobbit   = całego „Hobbita”
+[screen]    cinema.crawl.joined   = , a potem
+# {left} = 9 godzin 4 minuty
+[screen]    cinema.crawl.3        = Zostałoby jeszcze {left}. Na sport…
+[screen]    cinema.bar.starwars   = Gwiezdne wojny
+[screen]    cinema.bar.rings      = Władca Pierścieni
+[screen]    cinema.bar.hobbit     = Hobbit
+# {left} = 9 h 4 min
+[screen]    cinema.bar.left       = i jeszcze {left} na jakiś sport, żeby oczy odpoczęły.
+
+
+## 14. THE RAFTERS AND THE END
+
+# followed by: 230
+[screen]    rafters.dailies       = Rozegrane daily
+# followed by: 46 godzin 42 minuty
+[screen]    rafters.time          = Czas gry
+[subtitle]  rafters.wheel         = Jedno koło.
+[subtitle]  rafters.volunteers    = Nadal zero ochotników.
+[screen]    goal.over             = Cel sprintu
+# Letters in [square brackets] start as blanks and are revealed one by one.
+[screen]    goal.word             = F[A]J[RA]NT
+[screen]    end.title             = Do zobaczenia na daily
+[screen]    end.button            = Obejrzyj jeszcze raz
+
+
+## 15. SPARE LINES: not in the film today, used only if new results change the story
+
+# A second very long daily the day after the longest one
+[screen]    clock.next            = {date}
+# A break of 14 days or more with no daily at all. {days} = 21 dni
+[screen]    silence.title         = Cisza
+[screen]    silence.dates         = {from} – {to}
+[subtitle]  silence.days          = Przez {days} w kronikach nie ma ani jednego daily.
+[subtitle]  silence.voyager       = Sonda Voyager 1 była wtedy ponad 25 miliardów kilometrów od Ziemi.
+[subtitle]  silence.answer        = I dalej się odzywała.
+# The fourth quarter stays as short as the third
+[subtitle]  gravity.holds         = Orbita utrzymana.
+# Jędrzej becomes the most drawn name. {draws} = 22 losowań
+[subtitle]  case.button.top       = Przycisk awaryjny domyślnie wybiera Jędrzeja. Jędrzej ma {draws}. Najwięcej w lidze.
+# Several people tie for the most draws
+[screen]    gala.favourites       = Ulubione imiona koła
+[screen]    gala.favourites.line  = Po {draws}. Koło odmawia komentarza.
+# The winner's minutes match a film exactly, or fit no film
+[screen]    gala.longest.same     = {minutes}. Dokładnie tyle trwa „{film}”.
+[screen]    gala.longest.none     = {minutes}.
+[screen]    gala.film.godfather   = Ojciec chrzestny
+[screen]    gala.film.titanic     = Titanic
+[screen]    gala.film.wind        = Przeminęło z wiatrem
+# Less than an hour left over after the films. {left} = 12 minut
+[screen]    cinema.crawl.3.one    = Zostałoby jeszcze {left}. Akurat na jedno daily…
+[screen]    cinema.crawl.3.two    = Zostałoby jeszcze {left}. Akurat na jedno daily. Może dwa…
+[screen]    cinema.bar.left.short = i jeszcze {left} na daily

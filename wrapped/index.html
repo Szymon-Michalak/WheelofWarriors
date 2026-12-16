@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#02050f" />
+    <title>Wheel of Warriors</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,500;0,800;0,900;1,600&display=swap"
+    />
+    <!-- After changing a style or script, raise every v= below, so no browser mixes old files with new ones. -->
+    <link rel="stylesheet" href="wrapped.css?v=24" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+          "./js/acts-script.js": "./js/acts-script.js?v=24",
+          "./js/acts.js": "./js/acts.js?v=24",
+          "./js/data.js": "./js/data.js?v=24",
+          "./js/film.js": "./js/film.js?v=24",
+          "./js/flapboard.js": "./js/flapboard.js?v=24",
+          "./js/music.js": "./js/music.js?v=24",
+          "./js/neon.js": "./js/neon.js?v=24",
+          "./js/score.js": "./js/score.js?v=24",
+          "./js/script.js": "./js/script.js?v=24",
+          "./js/stage.js": "./js/stage.js?v=24",
+          "./js/texts.js": "./js/texts.js?v=24",
+          "./js/util.js": "./js/util.js?v=24"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <div class="bar bar-top" aria-hidden="true"></div>
+    <div class="bar bar-bottom" aria-hidden="true"></div>
+
+    <main id="film" aria-label="Podsumowanie sezonu Wheel of Warriors">
+      <h1 id="title" class="layer title" hidden>
+        <span class="title-row" data-text="title.top"></span>
+        <span class="title-row title-big" data-text="title.bottom"></span>
+        <span class="title-season"></span>
+      </h1>
+
+      <section id="player" class="layer player" hidden>
+        <p class="player-name"></p>
+        <p class="player-line"></p>
+      </section>
+
+      <section id="card" class="layer card" hidden>
+        <p class="card-main" data-fit></p>
+        <p class="card-sub" data-fit></p>
+      </section>
+
+      <div id="slam" class="layer slam" hidden><p data-text="clock.over" data-fit></p></div>
+
+      <section id="verdict" class="layer verdict" hidden>
+        <p class="verdict-head" data-text="clock.verdict" data-fit></p>
+        <p class="verdict-time"></p>
+        <div class="verdict-bars">
+          <div class="vbar"><span class="vbar-label" data-text="clock.bar.nba"></span><span class="vbar-track"><i class="vbar-game"></i></span><span class="vbar-val">48:00</span></div>
+          <div class="vbar vbar-hot"><span class="vbar-label"></span><span class="vbar-track"><i class="vbar-daily"></i><b class="vbar-over"></b></span><span class="vbar-val"></span></div>
+        </div>
+      </section>
+
+      <div id="tomorrow" class="layer tomorrow" hidden><p data-text="clock.tomorrow" data-fit></p></div>
+
+      <section id="next" class="layer next" hidden>
+        <p class="next-date"></p>
+        <p class="next-time"></p>
+      </section>
+
+      <section id="end" class="layer end" hidden>
+        <p class="end-main" data-text="end.title" data-fit></p>
+        <button id="replay" type="button" data-text="end.button"></button>
+      </section>
+
+      <section id="plate" class="layer plate" hidden>
+        <p class="plate-over"></p>
+        <p class="plate-main"></p>
+        <p class="plate-sub"></p>
+      </section>
+
+      <section id="crawl" class="crawl" hidden>
+        <div class="crawl-plane">
+          <div class="crawl-text">
+            <p class="crawl-over"></p>
+            <p class="crawl-title"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reels" class="layer reels" hidden>
+        <p class="reels-total"></p>
+        <div class="reels-track"></div>
+        <p class="reels-note" data-fit></p>
+      </section>
+
+      <section id="goal" class="layer goal" hidden>
+        <p class="goal-over" data-text="goal.over" data-fit></p>
+        <p class="goal-word" data-fit></p>
+      </section>
+
+      <section id="board" class="layer board" hidden>
+        <p class="board-title" data-fit></p>
+        <div class="board-flaps" role="img"></div>
+      </section>
+
+      <p id="caption" class="caption" aria-live="polite"></p>
+    </main>
+
+    <p id="hint" class="hint" aria-hidden="true"><span class="hint-keys" data-text="hint"></span><span class="hint-touch" data-text="hint.phone"></span></p>
+
+    <section id="gate" class="gate">
+      <p class="gate-title" data-text="gate.title"></p>
+      <button id="enter" type="button" disabled data-text="gate.loading"></button>
+      <p id="gateNote" class="gate-note"><span data-text="gate.note"></span><br /><span class="hint-keys" data-text="gate.controls"></span><span class="hint-touch" data-text="gate.controls.phone"></span></p>
+    </section>
+
+    <a id="back" class="back" href="../" target="_top" data-text="button.back">Wróć do koła</a>
+
+    <nav id="controls" class="controls" aria-label="Sterowanie" hidden>
+      <button id="prev" type="button" aria-label="Poprzednia scena"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg></button>
+      <button id="play" type="button" aria-label="Pauza"><svg viewBox="0 0 24 24"><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z" /><path class="i-play" d="M7 4v16l13-8z" /></svg></button>
+      <button id="skip" type="button" aria-label="Następna scena"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg></button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Pozycja filmu" />
+      <button id="auto" class="controls-auto" type="button" aria-pressed="false" title="Odtwarzaj bez czekania na klik" data-text="button.auto"></button>
+      <button id="mute" type="button" aria-label="Wycisz"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" /><path class="i-loud" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" /><path class="i-muted" d="M16 9.5l5 5M21 9.5l-5 5" /></svg></button>
+      <button id="full" type="button" aria-label="Pełny ekran"><svg viewBox="0 0 24 24"><path class="i-line" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg></button>
+    </nav>
+
+    <script>
+      // A file that didn't arrive: try once more, then say so. (The film's own error texts may not have loaded either.)
+      function filmMissing() {
+        if (!sessionStorage.filmRetried) { sessionStorage.filmRetried = 1; location.reload(); return; }
+        delete sessionStorage.filmRetried;
+        window.frameElement?.dispatchEvent(new Event("filmready"));
+        document.querySelector(".gate-title").textContent = "Hala zamknięta";
+        document.querySelector("#enter").hidden = true;
+        document.querySelector("#gateNote").textContent = "Nie udało się wczytać filmu. Odśwież stronę i sprawdź połączenie z internetem.";
+      }
+    </script>
+    <script type="module" src="js/main.js?v=24" onerror="filmMissing()" onload="delete sessionStorage.filmRetried"></script>
+  </body>
+</html>

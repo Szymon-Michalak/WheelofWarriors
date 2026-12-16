@@ -4,27 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Wheel of Warriors</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="stylesheet" href="styles.css?v=20260213l" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="styles.css?v=20261216d" />
   </head>
   <body>
     <main class="app">
+      <!-- The film has the sprint goal's place. To bring the goal back, put this here instead:
+      <section class="goal-card" aria-label="Sprint goal"><p class="goal-label">Cel sprintu:</p><p id="goalText" class="goal-text"></p></section>
+      -->
+      <a class="wrapped-button" href="wrapped/" aria-label="Daily Warriors Wrapped">
+        <span class="wrapped-lights" aria-hidden="true"></span>
+        <span class="wrapped-wheel" aria-hidden="true"><canvas class="wrapped-disc" width="200" height="200"></canvas><span class="pointer"></span></span>
+        <span class="wrapped-name">
+          <span class="wrapped-over">Daily Warriors</span>
+          <span class="wrapped-main">Wrapped</span>
+        </span>
+      </a>
+
       <section class="wheel-area">
-        <section class="goal-card" aria-label="Sprint goal">
-          <p class="goal-label">Cel sprintu:</p>
-          <p id="goalText" class="goal-text"></p>
-        </section>
-
-        <section class="latest-daily-card" aria-label="Ostatnie daily">
-          <p class="latest-daily-label">Ostatnie daily:</p>
-          <p id="latestDailyText" class="latest-daily-text"></p>
-        </section>
-
         <div class="wheel-stack">
-          <canvas id="wheelCanvas" width="980" height="980" aria-label="Spinning wheel"></canvas>
+          <div class="wheel-disc">
+            <canvas id="wheelCanvas" width="980" height="980" aria-label="Spinning wheel"></canvas>
+          </div>
           <canvas id="wheelHintCanvas" width="980" height="980" aria-hidden="true"></canvas>
           <div class="pointer" aria-hidden="true"></div>
         </div>
+      </section>
+
+      <section class="latest-daily-card" aria-label="Ostatnie daily">
+        <p class="latest-daily-label">Ostatnie daily:</p>
+        <p id="latestDailyText" class="latest-daily-text"></p>
       </section>
 
       <aside class="side-column">
@@ -74,6 +83,6 @@
       </div>
     </div>
 
-    <script type="module" src="js/app.js?v=20260213j"></script>
+    <script type="module" src="js/app.js?v=20261216c"></script>
   </body>
 </html>
