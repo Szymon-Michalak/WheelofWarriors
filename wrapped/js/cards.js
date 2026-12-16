@@ -98,18 +98,21 @@ function player(g, p, ctx) {
   g.textAlign = "left"; font(g, 36, 600, "italic");
   write(g, ctx.T("share.rays"), EDGE + 66, 130, c.ink, c.bg, 12);
 
-  const stats = p.count ? [[ctx.T("share.average"), p.avg], [ctx.T("share.best"), p.best], [ctx.T("share.worst"), p.worst]] : [];
+  const times = p.count ? [p.avg, p.best, p.worst].map(ctx.formatTime) : (p.could ?? []);
+  const stats = times.every(Boolean) ? times.map((time, i) => [ctx.T(["share.average", "share.best", "share.worst"][i]), time]) : [];
   const name = p.name.toUpperCase(), base = stats.length ? 1000 : 1110;
   g.textAlign = "left";
   fitFont(g, name, 330, WIDE + 8, 900);
   const below = base + Math.max(22, tail(g, name)) + 58;
   write(g, name, EDGE - 8, base, c.ink, c.bg, 26);
   sentence(g, p.line, below, c);
-  stats.forEach(([label, sec], i) => {
+  stats.forEach(([label, time], i) => {
     const wide = (WIDE - 60) / 3, left = EDGE + i * (wide + 30);
-    g.fillStyle = c.hot; g.fillRect(left, 1196, wide, 6);
+    g.fillStyle = c.hot;
+    if (p.count) g.fillRect(left, 1196, wide, 6);
+    else for (let d = 0; d < 10; d++) g.fillRect(left + (d * wide) / 10, 1196, wide / 10 - 12, 6); // a dotted line: these times are imagined
     font(g, 40, 800); write(g, label, left, 1242, c.ink);
-    font(g, 92); write(g, ctx.formatTime(sec), left, 1318, c.hot);
+    font(g, 92); write(g, time, left, 1318, c.hot);
   });
 }
 

@@ -128,7 +128,10 @@ export function buildScript(season, T) {
       line: T("share.season.line"), avg: total / secs.length, best: Math.min(...secs), worst: Math.max(...secs)
     },
     longest: { kind: "longest", index: 0, name: longest.name, over: T("clock.verdict"), time: formatTime(over), sec: over, game: T("clock.bar.nba"), gameSec: REGULATION, bar: T("clock.bar.daily", { name: longest.name }) },
-    players: lineup.map((p, i) => ({ ...p, kind: "player", index: i })),
+    players: lineup.map((p, i) => {
+      const wish = `card.${p.name}`, could = !p.count && T.has(wish); // somebody without a daily: what it could have looked like
+      return { ...p, kind: "player", index: i, ...(could && { line: T(wish), unit: T.has(`${wish}.unit`) ? T(`${wish}.unit`) : p.unit, could: ["average", "best", "worst"].map((k) => (T.has(`${wish}.${k}`) ? T(`${wish}.${k}`) : "")) }) };
+    }),
     prizes: rest.acts.find((a) => a.id === "gala").prizes.map(([over, main, sub], i) => ({ kind: "prize", index: i, name: main, over, main, sub })),
     boards: rest.acts.find((a) => a.id === "table").pages.map((p, i) => ({ ...p, kind: "board", index: i, name: p.title }))
   };

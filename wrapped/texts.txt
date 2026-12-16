@@ -45,6 +45,14 @@
 [screen]    share.average         = Średnia
 [screen]    share.best            = Najkrótsze
 [screen]    share.worst           = Najdłuższe
+# Alicja's picture. She was never on the wheel, so these times are imagined: change them as you like.
+# With her first real daily, her picture switches to her real times by itself.
+[screen]    card.Alicja           = Gdyby Szymon nie zapomniał, byłoby tak:
+# In the circle, under the 0
+[screen]    card.Alicja.unit      = na razie
+[screen]    card.Alicja.average   = 1:30
+[screen]    card.Alicja.best      = 0:57
+[screen]    card.Alicja.worst     = 2:05
 # The season's own picture, copied wherever a screen has none of its own. Around it: 230 and 46 h 42 min
 [screen]    share.season.unit     = daily
 [screen]    share.season.line     = Jedno koło. Zero ochotników.
