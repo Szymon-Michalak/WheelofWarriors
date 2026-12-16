@@ -289,14 +289,19 @@ export function createScore(ctx, script, music = null) {
     on(one, (at) => { kick(at, 0.8); brass(at, [50, 57, 62], 0.6, 0.07); });
     on(rest, (at) => { kick(at, 1); boom(at, 0.5); brass(at, [38, 45, 50, 53, 57, 62], 2.4, 0.1); cheer(at + 0.1, 1.6, 0.14); });
     // Arena organ before the first point: a rising riff that never quite resolves.
-    for (let i = 0; i < 8; i++) on(a.at[0] - 2.9 + i * 0.34, (at) => bass(at, [38, 38, 41, 38, 43, 41, 45, 45][i], 0.3));
+    const b = a.beat; // the points, the drums and the held breath all keep to it
+    for (let i = 0; i < 8; i++) on(a.at[0] - (8 - i) * b / 2, (at) => bass(at, [38, 38, 41, 38, 43, 41, 45, 45][i], 0.3));
     a.at.slice(0, 6).forEach((u, i) => {
       const hero = i % 2 === 0;
       on(u, (at) => { kick(at, 0.95); brass(at, hero ? [50, 57, 62, 66].map((n) => n + (i >> 1)) : [43, 50, 55, 58].map((n) => n + (i >> 1)), 1.1, 0.09); clap(at, 0.3); cheer(at + 0.12, 0.9, 0.16); });
-      for (let b = 1; b * 0.4 < (i < 5 ? a.at[i + 1] : a.decider) - u - 0.2; b++) on(u + b * 0.4, (at) => (b % 2 ? hat(at, 0.07) : bass(at, hero ? 38 : 43, 0.3)));
+      // The bar up to the next point: bass on every beat, hats in between, and two quick claps that lead into what comes next.
+      const root = hero ? 38 : 43;
+      for (let k = 1; k < 8; k++) on(u + (k * b) / 2, (at) => (k % 2 ? hat(at, 0.07) : bass(at, k === 6 ? root + 7 : root, 0.3)));
+      on(u + 2 * b, (at) => clap(at, 0.16));
+      for (const k of [3, 3.5]) on(u + k * b, (at) => clap(at, k === 3 ? 0.14 : 0.22));
     });
-    for (let u = a.decider; u < a.won - 0.5; u += 0.9) on(u, (at) => heart(at, 0.8));
-    for (let i = 3; i > 0; i--) on(a.won - i * 0.6, (at) => tick(at, 0.28, i === 1 ? 1400 : 1000));
+    for (const k of [0, 2]) on(a.decider + k * b, (at) => heart(at, 0.8));
+    for (let k = 1; k < 4; k++) on(a.decider + k * b, (at) => tick(at, 0.28, k === 3 ? 1400 : 1000));
     on(a.won, (at) => { boom(at, 0.8); brass(at + 0.05, [38, 50, 57, 62, 66, 69, 74], 3.6, 0.1); clap(at, 0.5); cheer(at + 0.3, 3, 0.24); });
     for (let i = 1; i < 6; i++) on(a.won + i * 0.5, (at) => (i % 2 ? clap(at, 0.3) : kick(at, 0.7)));
     on(a.won + 3.1, (at) => { piano(at, 50, 0.3); piano(at, 57, 0.2); });

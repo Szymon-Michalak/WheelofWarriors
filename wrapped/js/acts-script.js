@@ -183,16 +183,18 @@ export function buildActs(season, t0, T) {
   }
   if (first >= 0) {
     const games = rows.slice(first, first + 7), name = games[0].name;
-    const at = [9, 11.6, 14, 16.3, 18.5, 20.7, 26.2]; // when each point is scored
-    const decider = 23.4, arena = 7.5; // before the arena: who plays whom
+    // One steady beat from the first point to the last. Every point lands on the first beat of a bar; before the seventh, one bar of held breath.
+    const beat = 0.5, bar = 4 * beat, arena = 7.5; // before the arena: who plays whom
+    const at = [0, 1, 2, 3, 4, 5, 7].map((n) => 9 + n * bar); // when each point is scored
+    const decider = at[6] - bar;
     const wheel = players.length, others = wheel - 1, chance = Math.round(100 / wheel);
     const [from, to] = [games[0].date, games[6].date];
     const dates = from.getUTCMonth() === to.getUTCMonth() ? `${from.getUTCDate()}–${day(to)}` : `${day(from)} – ${day(to)}`;
     const onWheel = (n) => T("final.side.names", { names: `${n} ${plural(n, "imię", "imiona", "imion")}` });
     // Chance of such a run anywhere in the season, for anybody, on a fair wheel.
     const seasons = 1 / ((rows.length - 6) * (1 / WHEEL_SIZE) ** 3 * (1 - 1 / WHEEL_SIZE) ** 3);
-    act("final", 35.4, {
-      arena,
+    act("final", at[6] + 9.2, {
+      arena, beat,
       card: {
         kind: "final", name: T("final.title"), title: T("final.title"), over: T("final.dates", { dates }), games: games.map((g) => g.name), score: ["4", "3"],
         one: name, rest: T("final.side.rest"), line: T("share.final.line", { others: `${others} ${plural(others, "imię", "imiona", "imion")}` })

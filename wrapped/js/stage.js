@@ -198,7 +198,9 @@ function buildBridge() {
   }));
   const ring = { start: 7.4, dur: 3.4, r: 0.2, steps: 260, sides: 10, k: 1.9, spark: 2.2, curve: circle(9.4, [0, 0, 0], "xy", -0.25, -1.25) };
   const art = drawing([...strokes, ring]);
-  return { group: art.group, update: (t, fade) => art.update(t, 1, (it) => (it.r === ring.r ? 1 : fade)) };
+  // The bridge hangs just behind the wheel: as the wheel opens, its burning rim wipes the bridge away.
+  for (const it of art.items) if (it.r !== ring.r) { it.mesh.position.z = -0.6; it.mesh.renderOrder = -1; }
+  return { group: art.group, update: (t, gone) => art.update(t, 1, (it) => (it.r === ring.r || !gone ? 1 : 0)) };
 }
 
 // ---------------------------------------------------------------- The wheel itself
@@ -629,7 +631,7 @@ export function createStage(canvas, script, { calm = false } = {}) {
     } else if (inOpen) {
       const bt = t - open.draw;
       const lit = smooth(t, open.ignite, open.ignite + 0.8);
-      bridge.update(bt, 1 - smooth(t, open.ignite, open.ignite + 0.7));
+      bridge.update(bt, t > open.ignite + 0.8); // by then the wheel covers all of it
       const opened = outCubic(prog(t, open.ignite, open.ignite + 1.2));
       const rot = wheelRotation(t, open);
       wheel.update(opened, rot, rot - wheelRotation(t - 1 / 50, open));

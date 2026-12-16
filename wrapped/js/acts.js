@@ -478,19 +478,20 @@ export function createActs({ scene, renderer, script, shot, aim, beams, beamColo
     });
     set("final", ...row.flatMap((r) => [r.shirt, r.label]), ...lamps, ...lamps.map((l) => l.target), new THREE.HemisphereLight("#7fa4ff", "#1a1206", 0.6));
     directors.final = (u, live, act) => {
-      const { at, decider, won } = act;
+      const { at, beat, decider, won } = act;
       const n = at.filter((x) => u >= x).length; // points scored so far
       const local = n ? u - at[n - 1] : 0;
       const left = Math.ceil(n / 2), right = Math.floor(n / 2);
       const over = u >= won;
       const hush = smooth(u, decider, decider + 0.8) * (1 - smooth(u, won - 0.05, won)); // everything holds its breath before game seven
       const hit = n ? Math.exp(-local * 4) : 0;
+      const pulse = n && !over ? Math.exp(-(local % beat) * 9) * (1 - hush) : 0; // lamps and crowd keep the beat between the points
       clockSet.visible = true;
       wash.intensity = over ? 2 : 0.9 * (1 - hush * 0.8);
       const party = over ? live - act.start - won : 0;
       confetti.update(party);
       const blink = over && u < won + 2.8 && (u - won) % 0.7 > 0.45;
-      board.update(left * 60 + right, false, (0.85 + hit * 0.7) * (1 - hush * 0.45), act.rest, blink, act.label);
+      board.update(left * 60 + right, false, (0.85 + hit * 0.7 + pulse * 0.1) * (1 - hush * 0.45), act.rest, blink, act.label);
 
       const narrow = isPortrait() ? 0.72 : 1;
       const step = inOut(prog(u, won + 0.3, won + 1.8)); // the winning jerseys step forward
@@ -530,11 +531,11 @@ export function createActs({ scene, renderer, script, shot, aim, beams, beamColo
         beamColor(i, i % 2 ? "#ffc65a" : "#6f9dff");
         if (celebrate) aim(i, Math.cos(live * 0.9 + i * 1.3) * 20, 0, Math.sin(live * 0.8 + i) * 15, 4.4);
         else aim(i, focus + Math.cos(b.a) * 4, 0, 4 + Math.sin(b.a) * 3, 4);
-        b.u.uI.value = celebrate ? 0.5 : (i % 3 ? 0 : 0.2 + hit * 0.3) * (1 - hush * 0.8);
+        b.u.uI.value = celebrate ? 0.5 : (i % 3 ? 0 : 0.2 + hit * 0.3 + pulse * 0.12) * (1 - hush * 0.8);
       });
       const len = act.end - act.start;
       return {
-        occ: 1.05, level: over ? 1.2 : lerp(0.5, 0.9, n / 7) * (1 - hush * 0.6) + hit * 0.3, flash: over ? 1.7 : 0.4 + hit * 1.2, jump: over ? 1 : hit * 0.7, lines: 1 - hush * 0.6, threshold: 0.72,
+        occ: 1.05, level: over ? 1.2 : lerp(0.5, 0.9, n / 7) * (1 - hush * 0.6) + hit * 0.3, flash: over ? 1.7 : 0.4 + hit * 1.2, jump: over ? 1 : Math.max(hit * 0.7, pulse * 0.35), lines: 1 - hush * 0.6, threshold: 0.72,
         shake: over ? 0.9 * Math.exp(-(u - won) * 4) : hit * 0.22, flare: over ? 0.5 * Math.exp(-(u - won) * 4) : 0,
         fade: smooth(u, act.arena, act.arena + 0.7) * (1 - smooth(u, len - 0.6, len - 0.1))
       };
