@@ -1,6 +1,6 @@
 // The screenplay: what happens when. The words themselves are in texts.txt.
 import { buildActs } from "./acts-script.js";
-import { flowing, formatTime, keyed, plural } from "./util.js";
+import { clamp, flowing, formatTime, keyed, plural } from "./util.js";
 
 export const BEAT = 0.6;
 export const REGULATION = 48 * 60; // an NBA game, in seconds
@@ -63,7 +63,7 @@ export function buildScript(season, T) {
       ...p, last, beats,
       start: cursor,
       end: (cursor += beats * BEAT),
-      line
+      line, unit: values.count.replace(/^\d+\s/, "")
     };
     return slot;
   });
@@ -105,7 +105,8 @@ export function buildScript(season, T) {
   function buildSteps() {
     const steps = [
       { start: 0, hold: open.titleEnd - 0.7 },
-      { start: lineupStart - 5.4, hold: cursor - 1 },
+      // Every player waits for a click of their own. The first one comes with the introduction, the last one fades out.
+      ...lineup.map((p, i) => ({ start: i ? p.start : lineupStart - 5.4, hold: p.end - (p.last ? 1 : 0.12) })),
       { start: z, hold: encore ? clockEnd - 1 : marks.next - 0.7 }
     ];
     for (const a of rest.acts) {
@@ -117,7 +118,41 @@ export function buildScript(season, T) {
     return steps;
   }
 
+  // ---- The share cards ----
+  // What somebody who stops the film at t can take away as a picture. A scene offers its card from start to end;
+  // scenes without one offer the card of the whole season.
+  const secs = season.rows.map((r) => r.sec), total = secs.reduce((a, b) => a + b, 0);
+  const deck = {
+    season: {
+      kind: "season", index: 0, all: true, theme: "night", name: `${Math.floor(total / 3600)} h ${Math.floor((total % 3600) / 60)} min`, count: secs.length, unit: T("share.season.unit"),
+      line: T("share.season.line"), avg: total / secs.length, best: Math.min(...secs), worst: Math.max(...secs)
+    },
+    longest: { kind: "longest", index: 0, name: longest.name, over: T("clock.verdict"), time: formatTime(over), sec: over, game: T("clock.bar.nba"), gameSec: REGULATION, bar: T("clock.bar.daily", { name: longest.name }) },
+    players: lineup.map((p, i) => ({ ...p, kind: "player", index: i })),
+    prizes: rest.acts.find((a) => a.id === "gala").prizes.map(([over, main, sub], i) => ({ kind: "prize", index: i, name: main, over, main, sub })),
+    boards: rest.acts.find((a) => a.id === "table").pages.map((p, i) => ({ ...p, kind: "board", index: i, name: p.title }))
+  };
+  function cardAt(t) {
+    const one = lineup.findIndex((p) => t >= p.start && t < p.end);
+    if (one >= 0) return deck.players[one];
+    if (t >= marks.card && t < clockEnd) return deck.longest;
+    const act = rest.acts.find((a) => t >= a.start && t < a.end) ?? (t >= marks.total ? rest.acts.at(-1) : null), u = act ? t - act.start : 0;
+    if (act?.id === "end") return null; // there they are all on show
+    if (act?.id === "gala") return deck.prizes[clamp(Math.floor((u - act.first) / act.every), 0, act.count - 1)];
+    if (act?.id === "table") return deck.boards.find((p) => u < p.end) ?? deck.boards.at(-1);
+    return act?.card ?? deck.season;
+  }
+  // The same cards on shelves, for the end of the film: the stories in the order they were told, the people by name.
+  const told = new Set(rest.acts.map((a) => a.card).filter(Boolean)); // the rocket and the fall share theirs
+  const shelves = [
+    { title: T("cards.season"), cards: [deck.season, deck.longest, ...told] },
+    { title: T("cards.players"), cards: [...deck.players].sort((a, b) => a.name.localeCompare(b.name, "pl")) },
+    { title: T("cards.prizes"), cards: deck.prizes },
+    { title: T("cards.boards"), cards: deck.boards }
+  ];
+
   return {
+    cardAt, shelves, dailies: season.rows.map(({ name, sec }) => ({ name, sec })),
     open, captions, lineup, wheel: order.filter((p) => p.count).map((p) => p.name), lineupStart, lineupEnd: cursor, marks, over,
     clockAt: (t) => Math.floor((t < q ? flowing(t, run) : keyed(t, clockKeys)) + 1e-6),
     acts: rest.acts, cards: rest.cards,

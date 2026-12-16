@@ -284,8 +284,12 @@ export function createScore(ctx, script, music = null) {
   });
   act("final", (on, a) => {
     on(0.2, (at) => { boom(at, 0.9); brass(at, [38, 45, 50, 57, 62], 2.6, 0.1); clap(at, 0.3); });
-    // Arena organ between the points: a rising riff that never quite resolves.
-    for (let i = 0; i < 8; i++) on(3.5 + i * 0.34, (at) => bass(at, [38, 38, 41, 38, 43, 41, 45, 45][i], 0.3));
+    // The two sides walk on: one player, then everybody else.
+    const [one, rest] = a.versus.sides;
+    on(one, (at) => { kick(at, 0.8); brass(at, [50, 57, 62], 0.6, 0.07); });
+    on(rest, (at) => { kick(at, 1); boom(at, 0.5); brass(at, [38, 45, 50, 53, 57, 62], 2.4, 0.1); cheer(at + 0.1, 1.6, 0.14); });
+    // Arena organ before the first point: a rising riff that never quite resolves.
+    for (let i = 0; i < 8; i++) on(a.at[0] - 2.9 + i * 0.34, (at) => bass(at, [38, 38, 41, 38, 43, 41, 45, 45][i], 0.3));
     a.at.slice(0, 6).forEach((u, i) => {
       const hero = i % 2 === 0;
       on(u, (at) => { kick(at, 0.95); brass(at, hero ? [50, 57, 62, 66].map((n) => n + (i >> 1)) : [43, 50, 55, 58].map((n) => n + (i >> 1)), 1.1, 0.09); clap(at, 0.3); cheer(at + 0.12, 0.9, 0.16); });

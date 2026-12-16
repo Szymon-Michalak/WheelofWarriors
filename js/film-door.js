@@ -29,7 +29,7 @@ export function createFilmDoor({ button, page }) {
     const frame = document.createElement("iframe");
     frame.className = "film-frame";
     frame.title = "Daily Warriors Wrapped";
-    frame.allow = "autoplay; fullscreen";
+    frame.allow = "autoplay; fullscreen; clipboard-write; web-share";
     frame.tabIndex = -1;
     frame.src = url;
     film = { frame };

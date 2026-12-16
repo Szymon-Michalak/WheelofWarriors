@@ -5,6 +5,7 @@ import { loadMusic } from "./music.js";
 import { createStage } from "./stage.js";
 import { createFlapboard } from "./flapboard.js";
 import { createScore, VOLUME } from "./score.js";
+import { createShare } from "./share.js";
 import { clamp, inOut, outCubic, outExpo, prog, smooth, window01 } from "./util.js";
 
 const remembered = () => { try { return localStorage.getItem("wrapped-auto"); } catch { return null; } };
@@ -43,7 +44,7 @@ function fit(node) {
 
 function createTitles(script, T) {
   const { open, captions, lineup, marks: M, copy } = script;
-  const el = Object.fromEntries(["title", "player", "card", "slam", "verdict", "tomorrow", "next", "end", "caption", "plate", "crawl", "reels", "goal", "board"].map((id) => [id, $(`#${id}`)]));
+  const el = Object.fromEntries(["title", "player", "card", "slam", "verdict", "tomorrow", "next", "end", "caption", "plate", "crawl", "reels", "goal", "board", "versus"].map((id) => [id, $(`#${id}`)]));
   const rows = [...document.querySelectorAll(".title-row")].map(splitLetters);
   const season = $(".title-season"), pName = $(".player-name"), pLine = $(".player-line");
   season.textContent = T("title.season", { year: copy.year });
@@ -160,6 +161,38 @@ function createTitles(script, T) {
     });
   }
 
+  // The final's two sides, and the wheel between them with one slice against all the others.
+  const final = script.act("final"), versus = final?.versus;
+  const vHead = $(".versus-head"), vOver = $(".versus-over"), vDisc = $(".versus-wheel"), vPie = $(".versus-wheel svg"), vSides = [$(".versus-one"), $(".versus-rest")];
+  if (versus) {
+    vOver.textContent = versus.over;
+    $(".versus-title").textContent = versus.title;
+    $(".versus-against").textContent = versus.against;
+    [versus.one, versus.rest].forEach(([name, names, chance], i) => {
+      vSides[i].querySelector(".versus-name").textContent = name;
+      vSides[i].querySelector(".versus-names").textContent = names;
+      vSides[i].querySelector("b").textContent = chance;
+      vSides[i].querySelector(".versus-chance span").textContent = versus.label;
+    });
+    const step = (Math.PI * 2) / versus.wheel, at = (a, r) => `${(-Math.cos(a) * r).toFixed(2)} ${(-Math.sin(a) * r).toFixed(2)}`; // slice 0 points left, at the one it belongs to
+    vPie.innerHTML = Array.from({ length: versus.wheel }, (_, i) => `<path class="${i ? `slice-${i % 2}` : "slice-one"}" d="M0 0L${at((i - 0.5) * step, i ? 96 : 104)}A${i ? 96 : 104} ${i ? 96 : 104} 0 0 1 ${at((i + 0.5) * step, i ? 96 : 104)}Z"/>`).join("");
+  }
+  function renderVersus(t) {
+    if (!versus || !show(el.versus, t >= final.start && t < final.start + versus.end)) return;
+    const u = t - final.start, upright = innerWidth <= innerHeight;
+    put(el.versus, window01(u, 0.2, versus.end, 0.15, 0.35));
+    // The title starts big in the middle, then makes room.
+    const up = inOut(prog(u, 1.2, 1.9)), land = outExpo(clamp((u - 0.2) / 0.6));
+    put(vHead, land, `translateY(${(1 - up) * (upright ? 30 : 27)}vh) scale(${(1 + (1 - up) * (upright ? 0.04 : 0.9)) * (1.15 - 0.15 * land)})`);
+    vSides.forEach((side, i) => {
+      const k = outExpo(clamp((u - versus.sides[i]) / 0.55));
+      put(side, k, upright ? `translateY(${(1 - k) * (i ? 40 : -40)}%)` : `translateX(${(1 - k) * (i ? 40 : -40)}%)`);
+    });
+    const spin = outCubic(prog(u, 1.7, 3.6)), k = outExpo(clamp((u - 1.7) / 0.6));
+    put(vDisc, k, `scale(${0.6 + 0.4 * k})`);
+    vPie.style.transform = calm ? "none" : `rotate(${(upright ? 90 : 0) - (1 - spin) * 540}deg)`;
+  }
+
   const table = script.act("table");
   const flaps = createFlapboard(el.board, table, fit);
   function renderTable(t) {
@@ -223,12 +256,14 @@ function createTitles(script, T) {
       put($(".next-time"), a > 1.3 ? k : 0, `scale(${1.5 - 0.5 * k + a * 0.006})`);
     }
     const end = script.act("end");
-    if (show(el.end, t >= end.start)) put(el.end, smooth(t, end.start + 0.2, end.start + 1.2));
+    if (el.end.hidden !== t < end.start) el.end.scrollTop = 0;
+    if (show(el.end, t >= end.start)) el.end.style.opacity = smooth(t, end.start + 0.2, end.start + 1.2);
 
     renderPlate(t);
     renderCinema(t);
     renderGoal(t);
     renderTable(t);
+    renderVersus(t);
 
     const line = captions.find(([a, b]) => t >= a && t < b);
     const text = line ? line[2] : "";
@@ -268,8 +303,9 @@ async function boot() {
   await door?.hold;
   const stage = createStage($("#stage"), script, { calm });
   const titles = createTitles(script, T);
+  const share = createShare({ button: $("#share"), preview: $("#shared"), shelves: $("#shelves") }, script, T);
   let drift = 0; // seconds spent waiting, so the room stays alive while the film stands still
-  const draw = (t) => { stage.render(t, drift); titles.render(t); };
+  const draw = (t) => { stage.render(t, drift); titles.render(t); share.update(t); };
 
   let t = clamp(Number(params.get("t")) || 0, 0, script.total);
   let playing = false, started = false, muted = false;
@@ -397,7 +433,7 @@ async function boot() {
   $("#auto").addEventListener("click", () => setAuto(!auto));
   setAuto(auto);
   addEventListener("click", (e) => {
-    if (!started || e.target.closest("a, button, input, .controls, .gate")) return;
+    if (!started || e.target.closest("a, button, input, .controls, .gate, .shelves")) return;
     const now = performance.now();
     if (now - clickedAt < 250) return; // a double click is one click
     clickedAt = now;
@@ -414,8 +450,18 @@ async function boot() {
   mute.addEventListener("click", toggleMute);
   $("#full").addEventListener("click", toggleFull);
 
+  // The gallery under the last screen scrolls like any page. Over it the film's controls step aside.
+  const endScreen = $("#end"), atEnd = () => !endScreen.hidden;
+  const toCards = () => endScreen.scrollTo({ top: $("#shelves").offsetTop, behavior: calm ? "auto" : "smooth" });
+  endScreen.addEventListener("scroll", () => document.body.classList.toggle("browsing", endScreen.scrollTop > 40), { passive: true });
+  $("#toCards").addEventListener("click", toCards);
+
   addEventListener("keydown", (e) => {
     if (!started || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (atEnd() && !e.target.closest?.(".controls")) {
+      if (endScreen.scrollTop > 40) return wake(); // the keys belong to the page now
+      if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); return toCards(); }
+    }
     if (e.key === " " && !e.target.closest?.("button")) { e.preventDefault(); if (!e.repeat) toggle(); }
     else if (e.key === "PageDown" || (e.key === "ArrowRight" && e.target !== seek)) { e.preventDefault(); if (!e.repeat) forward(); }
     else if (e.key === "PageUp" || (e.key === "ArrowLeft" && e.target !== seek)) { e.preventDefault(); if (!e.repeat) jump(-1); }

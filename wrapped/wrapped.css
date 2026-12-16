@@ -98,9 +98,51 @@ body.playing.idle { cursor: none; }
 .next-date { font-size: min(5vw, 8vh); font-weight: 500; text-transform: none; }
 .next-time { font-size: min(38vw, 64vh); font-weight: 900; line-height: 0.84; color: var(--red); font-variant-numeric: tabular-nums; }
 
-.end { gap: 5vh; }
-.end-main { font-size: min(10vw, 20vh); font-weight: 900; line-height: 0.85; }
-.end button { pointer-events: auto; }
+/* The last screen, and under it the gallery. This is the one part of the film that scrolls. */
+.end { position: fixed; inset: 0; z-index: 4; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.end::-webkit-scrollbar { display: none; }
+.end-screen { position: relative; inset: auto; height: 100%; gap: 5vh; }
+.end-main { font-size: min(10vw, 20vh); font-weight: 900; line-height: 0.85; text-transform: uppercase; }
+.end-down {
+  min-height: 48px; padding: 0.3em 0.8em; border: 0; background: none; cursor: pointer;
+  color: var(--paper); font: 800 clamp(24px, 2.2vw, 38px) / 1 var(--display);
+}
+.end-down::after { content: ""; display: block; width: 0.5em; height: 0.5em; margin: 0.4em auto 0; border: solid var(--gold); border-width: 0 0.16em 0.16em 0; transform: rotate(45deg); }
+.end-down:hover { color: var(--gold); }
+
+.shelves { --tile: clamp(210px, 19vw, 340px); --side: max(5vw, env(safe-area-inset-left)); padding: 7vh 0 9vh; background: linear-gradient(transparent, var(--night) 12vh); }
+.shelves-hint { margin: 0 var(--side) 1.2em; font-size: clamp(22px, 1.9vw, 32px); font-weight: 800; color: var(--gold); text-align: center; }
+.shelf + .shelf { margin-top: 6vh; }
+.shelf-head { display: flex; align-items: center; gap: 10px; margin: 0 var(--side) 14px; }
+.shelf-title { flex: 1; font-size: clamp(38px, 4.2vw, 72px); font-weight: 900; line-height: 0.95; text-transform: uppercase; }
+.shelf-arrow { width: 48px; height: 48px; padding: 10px; border: 0; background: rgba(157, 176, 214, 0.16); color: var(--paper); cursor: pointer; }
+.shelf-arrow:hover:enabled { background: var(--gold); color: #0a1533; }
+.shelf-arrow:disabled { opacity: 0.3; cursor: default; }
+.shelf-arrow svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 3; }
+.fits .shelf-arrow { display: none; }
+.shelf-row {
+  display: flex; gap: clamp(14px, 1.5vw, 28px); padding: 10px var(--side); scroll-padding: 0 var(--side);
+  overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.shelf-row::-webkit-scrollbar { display: none; }
+.tile { position: relative; flex: none; width: var(--tile); aspect-ratio: 4 / 5; padding: 0; border: 0; background: #0d1a3f; cursor: pointer; scroll-snap-align: start; transition: transform 180ms ease; }
+.tile canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 300ms ease; }
+.tile.drawn canvas { opacity: 1; }
+.tile-says {
+  position: absolute; left: 50%; bottom: 8%; padding: 0.35em 0.7em 0.42em; white-space: nowrap;
+  background: var(--gold); color: #0a1533; font: 900 clamp(22px, 1.6vw, 30px) / 1 var(--display);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0; transform: translate(-50%, 30%); transition: opacity 150ms ease, transform 150ms ease;
+}
+.tile.done .tile-says, .tile:focus-visible .tile-says { opacity: 1; transform: translate(-50%, 0); }
+.tile.done .tile-says { background: var(--paper); }
+@media (hover: hover) {
+  .tile:hover { transform: translateY(-6px); }
+  .tile:hover .tile-says { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (pointer: coarse) { .shelf-arrow { display: none; } }
+.browsing .controls { opacity: 0 !important; pointer-events: none !important; }
+.browsing .back { background: rgba(2, 5, 15, 0.86); }
 
 /* Plates: one statement at a time */
 .plate { line-height: 0.88; padding: 0 5vw; text-shadow: 0 0 10px rgba(2, 5, 15, 0.6); }
@@ -202,7 +244,9 @@ body.playing.idle { cursor: none; }
 .gate-title { max-width: 9em; font-size: min(15vw, 25vh); font-weight: 900; line-height: 0.96; text-transform: uppercase; text-wrap: balance; }
 .gate-note { font-size: clamp(20px, 1.9vw, 32px); font-weight: 500; color: var(--haze); text-wrap: balance; }
 
-.gate button, .end button {
+.gate-share { color: var(--gold); font-weight: 800; }
+
+.gate button, #replay {
   min-height: 56px;
   padding: 0.42em 1.1em 0.5em;
   border: 0;
@@ -212,7 +256,7 @@ body.playing.idle { cursor: none; }
   cursor: pointer;
   clip-path: polygon(0.5em 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
 }
-.gate button:hover:enabled, .end button:hover { background: #ffd978; }
+.gate button:hover:enabled, #replay:hover { background: #ffd978; }
 .gate button:disabled { background: #33415f; color: #c3cfe6; cursor: default; }
 
 /* Back to the wheel */
@@ -229,6 +273,66 @@ body.playing.idle { cursor: none; }
 .playing.idle .back:not(:focus-visible) { opacity: 0; pointer-events: none; }
 
 /* Controls */
+/* The final: one name against the rest of the wheel. The strip at the bottom is the subtitle's. */
+.versus {
+  position: absolute; inset: 0; padding: 5vh 4vw 25vh; text-align: center;
+  display: grid; grid-template: auto 1fr / 1fr auto 1fr; align-items: center; column-gap: 3vw; row-gap: 2vh;
+}
+.versus-head { grid-column: 1 / -1; will-change: transform; }
+.versus-over { font-size: min(2.9vw, 5vh); font-weight: 500; line-height: 1.1; text-transform: none; color: var(--haze); }
+.versus-title { font-size: min(8.6vw, 15vh); font-weight: 900; line-height: 0.9; }
+.versus-side { line-height: 1; }
+.versus-one { color: var(--gold); }
+.versus-name { font-size: min(6.4vw, 12vh); font-weight: 900; line-height: 0.9; }
+.versus-names { margin-top: 1vh; font-size: min(2.9vw, 5vh); font-weight: 600; font-style: italic; text-transform: none; color: var(--paper); }
+.versus-chance { display: flex; align-items: baseline; justify-content: center; gap: 0.5em; margin-top: 2vh; text-transform: none; }
+.versus-chance b { font-size: min(8vw, 15vh); font-weight: 900; line-height: 0.85; }
+.versus-chance span { font-size: min(2.9vw, 5vh); color: var(--paper); }
+.versus-wheel { position: relative; width: min(27vw, 44vh); }
+.versus-wheel svg { display: block; width: 100%; will-change: transform; }
+.versus-wheel path { stroke: var(--night); stroke-width: 1.6; }
+.slice-one { fill: var(--gold); }
+.slice-0 { fill: #1d428a; }
+.slice-1 { fill: #2f5bb0; }
+.versus-against {
+  position: absolute; left: 50%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  display: grid; place-items: center; background: var(--night); font-size: min(2.5vw, 4.1vh); font-weight: 900;
+}
+
+/* Share this screen: only while the film stands still */
+.share {
+  position: fixed; z-index: 6;
+  top: max(1.6vh, env(safe-area-inset-top)); left: max(1.2vw, env(safe-area-inset-left));
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 250ms ease, visibility 250ms;
+}
+.paused .share, .waiting .share { opacity: 1; visibility: visible; }
+.share button {
+  display: flex; align-items: center; gap: 0.4em;
+  min-height: 44px; padding: 0.3em 0.75em 0.3em 0.6em; border: 0; cursor: pointer; pointer-events: auto;
+  background: var(--gold); color: #0a1533;
+  font: 800 clamp(22px, 1.6vw, 32px) / 1 var(--display);
+}
+.share button:hover, .share button.done { background: var(--paper); }
+.share button:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+.share svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.4; }
+/* What was just copied, for a moment */
+#shared {
+  display: block; width: clamp(110px, 17vh, 240px); margin: 14px 0 0 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  opacity: 0; transform: translateY(-16px) rotate(-5deg) scale(0.92); transform-origin: top left;
+  transition: opacity 200ms ease, transform 350ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+#shared.on { opacity: 1; transform: rotate(-2deg); }
+@media (prefers-reduced-motion: reduce) { #shared, #shared.on { transition: opacity 200ms ease; transform: none; } }
+/* Upright screens keep the top for the titles: there the button sits just above the controls. */
+@media (max-aspect-ratio: 1/1) {
+  .share { top: auto; left: 0; right: 0; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 52px); display: flex; flex-direction: column-reverse; align-items: center; }
+  #shared { width: 34vw; margin: 0 0 14px; }
+  .board:not([hidden]) ~ .caption { bottom: max(17vh, 120px); }
+  /* The final's two sides fill the screen down to the controls, but leave the top corner free. */
+  body:has(#versus:not([hidden])) .share { top: max(1.6vh, env(safe-area-inset-top)); bottom: auto; right: auto; left: 1.2vw; flex-direction: column; }
+}
+
 .controls {
   position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 4;
   width: min(94vw, 680px); transform: translateX(-50%);
@@ -252,11 +356,12 @@ body.playing.idle { cursor: none; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 @media (max-aspect-ratio: 1/1) {
-  .player { padding-bottom: 17vh; }
+  .player { padding-bottom: max(17vh, 124px); }
   .player-name { font-size: 23vw; }
   .player-line { font-size: 7vw; }
   :root { --say: 7.4vw; }
-  .caption { bottom: 17vh; }
+  .caption { bottom: max(17vh, 128px); }
+  .slam { padding-bottom: max(18vh, 130px); }
   .title-row:not(.title-big) { font-size: 15vw; }
   .title-season, .verdict-head, .card-sub, .next-date { font-size: 8vw; }
   .tomorrow { font-size: 12vw; }
@@ -267,6 +372,7 @@ body.playing.idle { cursor: none; }
   .size-far .plate-main { font-size: 10vw; }
   .pos-top { padding-top: 11vh; }
   .pos-left { justify-content: flex-start; padding-top: 12vh; }
+  .pos-low { padding-bottom: max(17vh, 124px); }
   .pos-award { justify-content: flex-end; padding-bottom: 18vh; }
   .pos-award .plate-main, .pos-award.long .plate-main { font-size: 20vw; white-space: normal; }
   .board { --heading: min(9.4vw, 8vh); }
@@ -277,6 +383,16 @@ body.playing.idle { cursor: none; }
   .crawl-plane { width: 84vw; margin-left: -42vw; }
   .crawl-text { font-size: 7.6vw; }
   .reels-total { font-size: 21vw; }
+  .shelves { --tile: min(64vw, 340px); }
+  .versus { display: flex; flex-direction: column; justify-content: space-between; gap: 0; padding: max(7.5vh, 62px) 4vw max(23vh, 142px); }
+  .versus:not([hidden]) ~ .caption { bottom: max(8.5vh, 74px); margin: 0; padding: 0; }
+  .versus-over, .versus-names, .versus-chance span { font-size: min(6.6vw, 3.6vh); }
+  .versus-title { font-size: min(19vw, 10vh); }
+  .versus-name { font-size: min(14vw, 6.4vh); }
+  .versus-chance { margin-top: 0.6vh; }
+  .versus-chance b { font-size: min(15vw, 6.8vh); }
+  .versus-wheel { width: min(50vw, 18vh); }
+  .versus-against { font-size: min(4.6vw, 1.8vh); }
   .reels-track { height: 20vw; }
   .reel { font-size: 4.4vw; }
   .reels-note { font-size: 7vw; }

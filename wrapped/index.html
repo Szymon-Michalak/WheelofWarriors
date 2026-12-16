@@ -14,24 +14,24 @@
       href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,500;0,800;0,900;1,600&display=swap"
     />
     <!-- After changing a style or script, raise every v= below, so no browser mixes old files with new ones. -->
-    <link rel="stylesheet" href="wrapped.css?v=24" />
+    <link rel="stylesheet" href="wrapped.css?v=36" />
     <script type="importmap">
       {
         "imports": {
           "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
           "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-          "./js/acts-script.js": "./js/acts-script.js?v=24",
-          "./js/acts.js": "./js/acts.js?v=24",
-          "./js/data.js": "./js/data.js?v=24",
-          "./js/film.js": "./js/film.js?v=24",
-          "./js/flapboard.js": "./js/flapboard.js?v=24",
-          "./js/music.js": "./js/music.js?v=24",
-          "./js/neon.js": "./js/neon.js?v=24",
-          "./js/score.js": "./js/score.js?v=24",
-          "./js/script.js": "./js/script.js?v=24",
-          "./js/stage.js": "./js/stage.js?v=24",
-          "./js/texts.js": "./js/texts.js?v=24",
-          "./js/util.js": "./js/util.js?v=24"
+          "./js/acts-script.js": "./js/acts-script.js?v=36",
+          "./js/acts.js": "./js/acts.js?v=36",
+          "./js/data.js": "./js/data.js?v=36",
+          "./js/film.js": "./js/film.js?v=36",
+          "./js/flapboard.js": "./js/flapboard.js?v=36",
+          "./js/music.js": "./js/music.js?v=36",
+          "./js/neon.js": "./js/neon.js?v=36",
+          "./js/score.js": "./js/score.js?v=36",
+          "./js/script.js": "./js/script.js?v=36",
+          "./js/stage.js": "./js/stage.js?v=36",
+          "./js/texts.js": "./js/texts.js?v=36",
+          "./js/util.js": "./js/util.js?v=36"
         }
       }
     </script>
@@ -77,11 +77,6 @@
         <p class="next-time"></p>
       </section>
 
-      <section id="end" class="layer end" hidden>
-        <p class="end-main" data-text="end.title" data-fit></p>
-        <button id="replay" type="button" data-text="end.button"></button>
-      </section>
-
       <section id="plate" class="layer plate" hidden>
         <p class="plate-over"></p>
         <p class="plate-main"></p>
@@ -103,6 +98,13 @@
         <p class="reels-note" data-fit></p>
       </section>
 
+      <section id="versus" class="versus" hidden>
+        <div class="versus-head"><p class="versus-over"></p><p class="versus-title"></p></div>
+        <div class="versus-side versus-one"><p class="versus-name"></p><p class="versus-names"></p><p class="versus-chance"><b></b><span></span></p></div>
+        <div class="versus-wheel"><svg viewBox="-104 -104 208 208" aria-hidden="true"></svg><p class="versus-against"></p></div>
+        <div class="versus-side versus-rest"><p class="versus-name"></p><p class="versus-names"></p><p class="versus-chance"><b></b><span></span></p></div>
+      </section>
+
       <section id="goal" class="layer goal" hidden>
         <p class="goal-over" data-text="goal.over" data-fit></p>
         <p class="goal-word" data-fit></p>
@@ -121,10 +123,26 @@
     <section id="gate" class="gate">
       <p class="gate-title" data-text="gate.title"></p>
       <button id="enter" type="button" disabled data-text="gate.loading"></button>
+      <p class="gate-note gate-share"><span class="hint-keys" data-text="gate.share"></span><span class="hint-touch" data-text="gate.share.phone"></span></p>
       <p id="gateNote" class="gate-note"><span data-text="gate.note"></span><br /><span class="hint-keys" data-text="gate.controls"></span><span class="hint-touch" data-text="gate.controls.phone"></span></p>
     </section>
 
     <a id="back" class="back" href="../" target="_top" data-text="button.back">Wróć do koła</a>
+
+    <!-- The last screen. Below it: every card of the season. -->
+    <section id="end" class="end" hidden>
+      <div class="layer end-screen">
+        <p class="end-main" data-text="end.title" data-fit></p>
+        <button id="replay" type="button" data-text="end.button"></button>
+        <button id="toCards" class="end-down" type="button" data-text="cards.button"></button>
+      </div>
+      <div id="shelves" class="shelves"></div>
+    </section>
+
+    <div class="share">
+      <button id="share" type="button" aria-live="polite" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8V4h11v13h-4M4 8h12v12H4z" /></svg><span></span></button>
+      <canvas id="shared" width="540" height="675" aria-hidden="true"></canvas>
+    </div>
 
     <nav id="controls" class="controls" aria-label="Sterowanie" hidden>
       <button id="prev" type="button" aria-label="Poprzednia scena"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg></button>
@@ -147,6 +165,6 @@
         document.querySelector("#gateNote").textContent = "Nie udało się wczytać filmu. Odśwież stronę i sprawdź połączenie z internetem.";
       }
     </script>
-    <script type="module" src="js/main.js?v=24" onerror="filmMissing()" onload="delete sessionStorage.filmRetried"></script>
+    <script type="module" src="js/main.js?v=36" onerror="filmMissing()" onload="delete sessionStorage.filmRetried"></script>
   </body>
 </html>

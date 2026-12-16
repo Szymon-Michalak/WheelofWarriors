@@ -26,9 +26,50 @@
 [screen]    gate.note             = Włącz dźwięk. Chyba że nie możesz, bo masz szkolenie.
 [screen]    gate.controls         = Spacja lub klik zatrzymuje. Strzałki zmieniają sceny.
 [screen]    gate.controls.phone   = Dotknięcie zatrzymuje.
+# The gold line: what stopping is good for
+[screen]    gate.share            = Zatrzymaj w dowolnym momencie i skopiuj kartę.
+[screen]    gate.share.phone      = Zatrzymaj w dowolnym momencie i udostępnij kartę.
 [screen]    hint                  = Spacja lub klik
 [screen]    hint.phone            = Dotknij
 [screen]    button.auto           = Auto
+# The button on a stopped screen, and what it says afterwards
+[screen]    share.copy            = Kopiuj obrazek
+[screen]    share.phone           = Udostępnij
+[screen]    share.copied          = Skopiowano
+[screen]    share.saved           = Pobrano
+[screen]    share.failed          = Nie udało się
+# On the copied picture itself
+[screen]    share.name            = Daily Warriors Wrapped
+# On a player's picture: the rays around the number are the season's dailies, the bright ones are theirs
+[screen]    share.rays            = Jedna kreska to jedno daily
+[screen]    share.average         = Średnia
+[screen]    share.best            = Najkrótsze
+[screen]    share.worst           = Najdłuższe
+# The season's own picture, copied wherever a screen has none of its own. Around it: 230 and 46 h 42 min
+[screen]    share.season.unit     = daily
+[screen]    share.season.line     = Jedno koło. Zero ochotników.
+# Pictures of the scenes. Their other words come from the scenes themselves.
+[screen]    share.flight.wright   = Bracia Wright
+[screen]    share.quarters.up     = Wzlot
+[screen]    share.quarters.fall   = Wzlot i upadek
+[screen]    share.quarters.line   = Średnie daily w każdej kwarcie
+[screen]    share.quarters.winter = Zima
+[screen]    share.quarters.spring = Wiosna
+[screen]    share.quarters.summer = Lato
+[screen]    share.quarters.autumn = Jesień
+[screen]    share.voyage.dot      = Jedna kropka to jeden dzień
+[screen]    share.case.twice      = To samo imię dwa razy z rzędu
+# {others} = 17 imion
+[screen]    share.final.line      = Jedno imię kontra {others}
+[screen]    share.omen.next       = nazajutrz
+# The gallery under the last screen
+[screen]    cards.button          = Wszystkie karty
+[screen]    cards.hint            = Kliknij kartę, żeby ją skopiować.
+[screen]    cards.hint.phone      = Dotknij karty, żeby ją udostępnić.
+[screen]    cards.season          = Sezon
+[screen]    cards.players         = Skład
+[screen]    cards.prizes          = Nagrody
+[screen]    cards.boards          = Tablice wyników
 # The link in the corner that leads back to the daily wheel
 [screen]    button.back           = Wróć do koła
 [screen]    error.title           = Hala zamknięta
@@ -225,17 +266,22 @@
 
 ## 11. THE FINAL: one name against everybody else
 # Found in the data: seven draws in a row where the same name came up every other time.
-# The arena scoreboard counts the points, 01:00 to 04:03.
+# First the two sides and their chances, then the arena scoreboard counts the points, 01:00 to 04:03.
 
-# {from} = 20 listopada, {to} = 30 listopada
-[screen]    final.dates           = {from} – {to}
+# {dates} = 20–30 listopada
+[screen]    final.dates           = Siedem losowań z rzędu, {dates}
 [screen]    final.title           = Wielki finał
-# {name} = Krzysiek R
-[screen]    final.sub             = {name} kontra reszta zespołu
+# The two sides: Krzysiek R on the left, everybody else on the wheel on the right. The chances (6% and 94%) come by themselves.
+[screen]    final.versus          = kontra
+[screen]    final.side.rest       = Reszta
+# {names} = 1 imię on the left, 17 imion on the right
+[screen]    final.side.names      = {names} na kole
+[screen]    final.side.chance     = szans na punkt
 # On the scoreboard
 [screen]    final.board.name      = {name}
 [screen]    final.board.rest      = Reszta
-[subtitle]  final.rule            = Siedem losowań z rzędu. Koło wybiera, kto dostaje punkt.
+# {name} = Krzysiek R
+[subtitle]  final.rule            = Wypada {name}: punkt. Wypada ktoś inny: punkt dla reszty.
 # {n} = 1 to 5, {name} = Krzysiek R, Jacek, Krzysiek R, Konrad, Krzysiek R. These stay up for about 2 seconds.
 # The day and the time hang under each jersey by themselves. {time} = 20:43 works here too.
 [subtitle]  final.game            = Mecz {n}. {name}.

@@ -536,7 +536,7 @@ export function createActs({ scene, renderer, script, shot, aim, beams, beamColo
       return {
         occ: 1.05, level: over ? 1.2 : lerp(0.5, 0.9, n / 7) * (1 - hush * 0.6) + hit * 0.3, flash: over ? 1.7 : 0.4 + hit * 1.2, jump: over ? 1 : hit * 0.7, lines: 1 - hush * 0.6, threshold: 0.72,
         shake: over ? 0.9 * Math.exp(-(u - won) * 4) : hit * 0.22, flare: over ? 0.5 * Math.exp(-(u - won) * 4) : 0,
-        fade: smooth(u, 2.9, 3.6) * (1 - smooth(u, len - 0.6, len - 0.1))
+        fade: smooth(u, act.arena, act.arena + 0.7) * (1 - smooth(u, len - 0.6, len - 0.1))
       };
     };
   }
