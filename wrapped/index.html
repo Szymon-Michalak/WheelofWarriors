@@ -14,26 +14,26 @@
       href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,500;0,800;0,900;1,600&display=swap"
     />
     <!-- After changing a style or script, raise every v= below, so no browser mixes old files with new ones. -->
-    <link rel="stylesheet" href="wrapped.css?v=38" />
+    <link rel="stylesheet" href="wrapped.css?v=40" />
     <script type="importmap">
       {
         "imports": {
           "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
           "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-          "./js/acts-script.js": "./js/acts-script.js?v=38",
-          "./js/acts.js": "./js/acts.js?v=38",
-          "./js/cards.js": "./js/cards.js?v=38",
-          "./js/data.js": "./js/data.js?v=38",
-          "./js/film.js": "./js/film.js?v=38",
-          "./js/flapboard.js": "./js/flapboard.js?v=38",
-          "./js/music.js": "./js/music.js?v=38",
-          "./js/neon.js": "./js/neon.js?v=38",
-          "./js/score.js": "./js/score.js?v=38",
-          "./js/script.js": "./js/script.js?v=38",
-          "./js/share.js": "./js/share.js?v=38",
-          "./js/stage.js": "./js/stage.js?v=38",
-          "./js/texts.js": "./js/texts.js?v=38",
-          "./js/util.js": "./js/util.js?v=38"
+          "./js/acts-script.js": "./js/acts-script.js?v=40",
+          "./js/acts.js": "./js/acts.js?v=40",
+          "./js/cards.js": "./js/cards.js?v=40",
+          "./js/data.js": "./js/data.js?v=40",
+          "./js/film.js": "./js/film.js?v=40",
+          "./js/flapboard.js": "./js/flapboard.js?v=40",
+          "./js/music.js": "./js/music.js?v=40",
+          "./js/neon.js": "./js/neon.js?v=40",
+          "./js/score.js": "./js/score.js?v=40",
+          "./js/script.js": "./js/script.js?v=40",
+          "./js/share.js": "./js/share.js?v=40",
+          "./js/stage.js": "./js/stage.js?v=40",
+          "./js/texts.js": "./js/texts.js?v=40",
+          "./js/util.js": "./js/util.js?v=40"
         }
       }
     </script>
@@ -124,7 +124,11 @@
 
     <section id="gate" class="gate">
       <p class="gate-title" data-text="gate.title"></p>
-      <button id="enter" type="button" disabled data-text="gate.loading"></button>
+      <p id="gateLength" class="gate-length"></p>
+      <div class="gate-ways">
+        <button id="enter" type="button" disabled data-text="gate.loading"></button>
+        <button id="straight" type="button" data-text="gate.cards" hidden></button>
+      </div>
       <p class="gate-note gate-share"><span class="hint-keys" data-text="gate.share"></span><span class="hint-touch" data-text="gate.share.phone"></span></p>
       <p id="gateNote" class="gate-note"><span data-text="gate.note"></span><br /><span class="hint-keys" data-text="gate.controls"></span><span class="hint-touch" data-text="gate.controls.phone"></span></p>
     </section>
@@ -167,6 +171,6 @@
         document.querySelector("#gateNote").textContent = "Nie udało się wczytać filmu. Odśwież stronę i sprawdź połączenie z internetem.";
       }
     </script>
-    <script type="module" src="js/main.js?v=38" onerror="filmMissing()" onload="delete sessionStorage.filmRetried"></script>
+    <script type="module" src="js/main.js?v=40" onerror="filmMissing()" onload="delete sessionStorage.filmRetried"></script>
   </body>
 </html>

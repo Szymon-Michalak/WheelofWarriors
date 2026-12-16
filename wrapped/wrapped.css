@@ -235,14 +235,18 @@ body.playing.idle { cursor: none; }
 /* Gate */
 .gate {
   position: fixed; inset: 0; z-index: 5;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5vh;
-  padding: 6vw; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh;
+  padding: 4vh 6vw; text-align: center;
   background: radial-gradient(ellipse at 50% 120%, rgba(29, 66, 138, 0.45), rgba(2, 5, 15, 0.82) 60%);
   transition: opacity 900ms ease, visibility 0s linear 900ms;
 }
 .gate.open { opacity: 0; visibility: hidden; }
-.gate-title { max-width: 9em; font-size: min(15vw, 25vh); font-weight: 900; line-height: 0.96; text-transform: uppercase; text-wrap: balance; }
+.gate-title { max-width: 9em; font-size: min(15vw, 20vh); font-weight: 900; line-height: 0.96; text-transform: uppercase; text-wrap: balance; }
 .gate-note { font-size: clamp(20px, 1.9vw, 32px); font-weight: 500; color: var(--haze); text-wrap: balance; }
+
+.gate-length { margin-top: -1.5vh; font-size: clamp(26px, 2.9vw, 52px); font-style: italic; font-weight: 600; line-height: 1.1; text-wrap: balance; }
+.gate-length:empty { display: none; }
+.gate-ways { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; }
 
 .gate-share { color: var(--gold); font-weight: 800; }
 
@@ -257,6 +261,8 @@ body.playing.idle { cursor: none; }
   clip-path: polygon(0.5em 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
 }
 .gate button:hover:enabled, #replay:hover { background: #ffd978; }
+#straight { clip-path: none; padding: 0.42em 0.4em 0.5em; background: none; color: var(--paper); font-weight: 800; font-size: clamp(24px, 2.2vw, 38px); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+#straight:hover:enabled { background: none; color: var(--gold); }
 .gate button:disabled { background: #33415f; color: #c3cfe6; cursor: default; }
 
 /* Back to the wheel */
@@ -352,6 +358,13 @@ body.playing.idle { cursor: none; }
 .controls input { flex: 1; min-width: 0; height: 44px; accent-color: var(--gold); cursor: pointer; }
 .i-play, .paused .i-pause, .i-muted, .muted .i-loud { display: none; }
 .paused .i-play, .muted .i-muted { display: inline; }
+
+/* A phone on its side: the entry screen keeps to what matters. */
+@media (max-height: 480px) {
+  .gate { gap: 2.5vh; }
+  .gate-length { margin-top: 0; }
+  .gate-share, .gate-note { font-size: 18px; }
+}
 
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 

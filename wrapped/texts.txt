@@ -22,7 +22,13 @@
 [screen]    page.title            = Wheel of Warriors: sezon
 [screen]    gate.title            = Sezon dobiega końca
 [screen]    gate.loading          = Otwieramy halę…
-[screen]    gate.button           = Wejdź na halę
+[screen]    gate.button           = Obejrzyj Wrapped
+# {length} = 7 minut, {average} = 12:10 (not used today). If the film is ever longer than an average daily, only the second line shows.
+[screen]    gate.length           = Wrapped trwa {length}. To wciąż krócej niż średnie daily.
+[screen]    gate.length.long      = Wrapped trwa {length}.
+# The second button, straight to the gallery. Whoever takes it sees "end.button.first" on the last screen.
+[screen]    gate.cards            = Nie mam czasu. Pokaż karty
+[screen]    end.button.first      = Obejrzyj Wrapped
 [screen]    gate.note             = Włącz dźwięk. Chyba że nie możesz, bo masz szkolenie.
 [screen]    gate.controls         = Spacja lub klik zatrzymuje. Strzałki zmieniają sceny.
 [screen]    gate.controls.phone   = Dotknięcie zatrzymuje.

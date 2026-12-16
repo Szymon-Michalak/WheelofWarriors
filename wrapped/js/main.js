@@ -6,7 +6,7 @@ import { createStage } from "./stage.js";
 import { createFlapboard } from "./flapboard.js";
 import { createScore, VOLUME } from "./score.js";
 import { createShare } from "./share.js";
-import { clamp, inOut, outCubic, outExpo, prog, smooth, window01 } from "./util.js";
+import { clamp, formatTime, inOut, outCubic, outExpo, plural, prog, smooth, window01 } from "./util.js";
 
 const remembered = () => { try { return localStorage.getItem("wrapped-auto"); } catch { return null; } };
 const $ = (sel) => document.querySelector(sel);
@@ -408,7 +408,8 @@ async function boot() {
     else requestAnimationFrame(frame);
   }
 
-  function enter() {
+  // Through the front door into the film, or straight to the cards at the end of it.
+  function enter(straight) {
     if (started) return;
     started = true;
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -416,17 +417,28 @@ async function boot() {
     $("#gate").classList.add("open");
     $("#controls").hidden = false;
     document.activeElement?.blur();
-    setPlaying(true);
+    if (straight) {
+      replay.textContent = T("end.button.first");
+      go(script.total);
+      setPlaying(false);
+      $("#end").scrollTop = $("#shelves").offsetTop;
+    } else setPlaying(true);
     wake();
   }
 
   const enterButton = $("#enter");
   enterButton.textContent = T("gate.button");
   enterButton.disabled = false;
-  enterButton.addEventListener("click", enter);
+  enterButton.addEventListener("click", () => enter(false));
+  const straight = $("#straight"), replay = $("#replay");
+  straight.hidden = false;
+  straight.addEventListener("click", () => enter(true));
+  // How long the film is, next to the one thing everybody here can compare it with.
+  const minutes = Math.round(script.total / 60), average = script.dailies.reduce((a, r) => a + r.sec, 0) / script.dailies.length;
+  $("#gateLength").textContent = T(script.total < average ? "gate.length" : "gate.length.long", { length: `${minutes} ${plural(minutes, "minuta", "minuty", "minut")}`, average: formatTime(average) });
   door?.dispatchEvent(new Event("filmready"));
   if (door) enterButton.focus({ preventScroll: true });
-  $("#replay").addEventListener("click", () => { go(0); if (!playing) setPlaying(true); });
+  replay.addEventListener("click", () => { replay.textContent = T("end.button"); go(0); if (!playing) setPlaying(true); });
   play.addEventListener("click", () => setPlaying(!playing));
   $("#prev").addEventListener("click", () => jump(-1));
   $("#skip").addEventListener("click", forward);
