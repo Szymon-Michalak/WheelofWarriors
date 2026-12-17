@@ -241,7 +241,7 @@
 ## 9. THE GALA: the awards
 
 [screen]    gala.title            = Gala
-[screen]    gala.sub              = Nagrody sezonu {year}
+[screen]    gala.sub              = Świetliki sezonu {year}
 # {minutes} = 252 minuty, {film} = Przeminęło z wiatrem. Winner today: Michał
 [screen]    gala.longest          = Rola długometrażowa
 [screen]    gala.longest.line     = {minutes}. Dłużej niż „{film}”.
