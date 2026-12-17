@@ -82,7 +82,7 @@
 [screen]    cards.hint.phone      = Dotknij karty, żeby ją udostępnić.
 [screen]    cards.season          = Sezon
 [screen]    cards.players         = Skład
-[screen]    cards.prizes          = Nagrody
+[screen]    cards.prizes          = Świetliki koła
 [screen]    cards.boards          = Tablice wyników
 # The link in the corner that leads back to the daily wheel
 [screen]    button.back           = Wróć do koła
